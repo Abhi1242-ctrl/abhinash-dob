@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital DOB - Abhinash Nayak</title>
+  <style>
+    body {{ font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:20px; display:flex; align-items:center; justify-content:center; min-height:100vh; }}
+    .card {{ background:white; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:100%; max-width:560px; padding:18px; }}
+    h2 {{ margin:0 0 8px 0; font-size:20px; }}
+    .meta {{ color:#555; font-size:14px; margin-bottom:12px; }}
+    .details-box {{ border:1px dashed #cbd5e1; padding:12px; border-radius:8px; background:#fbfdff; display:none; white-space:pre-line; }}
+    .btn {{ display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none; border:1px solid #0b5fff; background:#0b5fff; color:white; }}
+    .link-note {{ font-size:13px; color:#666; margin-top:12px; }}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Digital DOB — Abhinash Nayak</h2>
+    <div class="meta">Scan se pehle: verify link khulega. Agar link open ho chuka ho, wapas aakar "Show Details" par click karo.</div>
+    <a class="btn" id="showBtn">Show Details</a>
+    <div class="link-note">Verify link will also open in a new tab automatically.</div>
+    <div class="details-box" id="details">
+Name: Abhinash Nayak
+Date of Birth: 15/04/2012
+Gender: Male
+Place of Birth: Home
+Father’s Name: Bharat Nayak
+Mother’s Name: Malati Nayak
+Address: Mahasamund, Chhattisgarh
+Registration No.: 5924/2012
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#444;">Quick verify link: <a href="https://dc.crsorgi.gov.in/crs/verifyCertificate?id=uXi7TFIKei7U7Vsf0Go4QX43ehh5UfqjJcR6wywAQ8Y=" target="_blank" rel="noopener">https://dc.crsorgi.gov.in/crs/verifyCertificate?id=uXi7TFIKei7U7Vsf0Go4QX43ehh5UfqjJcR6wywAQ8Y=</a></p>
+  </div>
+
+<script>
+  // Auto-open the verify link in a new tab (try only once)
+  try {
+    window.open("https://dc.crsorgi.gov.in/crs/verifyCertificate?id=uXi7TFIKei7U7Vsf0Go4QX43ehh5UfqjJcR6wywAQ8Y=", "_blank");
+  } catch(e){}
+
+  document.getElementById('showBtn').addEventListener('click', function(){
+    var box = document.getElementById('details');
+    if(box.style.display==='block') {
+      box.style.display='none';
+      this.textContent = 'Show Details';
+    } else {
+      box.style.display='block';
+      this.textContent = 'Hide Details';
+    }
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
